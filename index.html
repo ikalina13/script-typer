@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang ="en">
+    <head>
+        <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>Script Typer</title>
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+link rel ="preconnect" href="https://fonts.gstatic.com" <crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;400,0,700;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    </crossorigin><head>
+        <body>
+
+        </body>
+    </head>
+</crossorigin>
+    </head>
+</html>
+
+<header class="topbar">
+    <p class ="wordmark">Script Typer</p>
+    <nav class="actions">
+        <button id="pauseBtn" class="text-button">Pause</button>
+    </button>
+    <button id="restartBtn" class="text-button">Restart</button>
+    </nav>
+    </header>
+
+    <main class="desk">
+
+    ------------------------ LEFT SIDE ------------------------
+    <aside class="hud">
+      <h1 class="script-title" id="scriptTitle">Untitled</h1>
+
+      <dl class="stats">
+        <div><dt>Time</dt><dd id="time">0:00</dd></div>
+        <div><dt>Words per minute</dt><dd id="wpm">0</dd></div>
+        <div><dt>Accuracy</dt><dd id="accuracy">100%</dd></div>
+        <div class="mistakes"><dt>Mistakes</dt><dd id="mistakes">0</dd></div>
+      </dl>
+
+      <div class="progress">
+        <p id="pageLabel">Page 1 of 1</p>
+        <div class="track"><div class="fill" id="progressFill"></div></div>
+        <p class="muted" id="percentLabel">0% of the script</p>
+      </div>
+
+      <p class="hint" id="hint">Start typing. The timer starts on your first key.</p>
+    </aside>
