@@ -1,0 +1,120 @@
+:root {
+    
+}
+
+*{ bos-sizing: border-box; margin: 0; padding: 0;}
+
+body{
+    background: var(--blotter);
+    color: var(--chalk);
+    font-family: var(--ui);
+    min-height: 100vh;
+
+}
+
+button { font: inherit; cursor: pointer;}
+:focus-visible { outline: 2px solid var(--chalk); outline-offset: 3px;}
+
+/* ------------------------ TOP BAR ------------------------ */
+
+.topbar {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    norder-bottom: 1px solid var(--blotter-deep);
+
+}
+/* ------------------------ WORD MARK :3 ------------------------ */
+.wordmark{
+    font-family: var(--script);
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+.actions {
+    display:flex; gap: 8px; align-items: center; white-space: nowrap;}
+
+    @media (max-width: 480px){ .actions .text-btn {padding:8px 6px;} .wordmark {font-size: 1rem;}}
+
+    .text-btn {
+        background:none;
+        border: none;
+        color: var(--chalk-dim);
+        padding: 8px 12px;
+        font-size: 0.95rem;
+
+    }
+
+    .text-btn:hover { color: var(--chalk); text-decoration: underline;}
+
+    .solid-btn {
+        background: var(--ink);
+        color: var(--paper);
+        border: none;
+        border-radius: 3px;
+        padding: 10px 20px;
+        font-weight: 500;
+    }
+
+    .solid-btn:hover { background: #333;}
+
+    /* ------------------------ Desk layout ------------------------ */
+
+    .desk {
+        display:grid;
+        grid-template-columns: 230px auto;
+        justify-content: center;
+        gap: 56px;
+        padding: 48px 40px 96px;
+    }
+
+    /* ------------------------ Left side stats ------------------------ */
+
+    .hud {
+        position: sicky;
+        top: 32px;
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .script-title {
+        font-family: var(--script);
+        font-size:1.1rem;
+        font-weight:700;
+        text-transform: uppercase;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        line-height: 1.4;
+    }
+
+    .stats { display: grid; gap: 20px}
+    .stats dt { font-size: 0.85rem; color: var(--chalk-dim);}
+    .stats dd {
+        font-size: 2.25rem;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+    }
+
+    .stats .mistakes dd { color: #f2a9b6}
+
+    .progress p { font-size: 0.95rem;}
+    .progress .muted { color: var(--chalk-dim); font-size: 0.85rem}
+    .track {
+        height:3px;
+        background: var(--blotter-deep);
+        margin: 10px 0 8px;
+    }
+
+    .fill { height: 100%; width: 0; background: var(--chalk); transition: width 0.3s;}
+
+    .hint { font-size: 0.9rem; color: var(--chalk-dim); line-height: 1.5;}
+
+    /* ------------------------ Screen play page ------------------------ */
+    
