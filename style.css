@@ -1,8 +1,23 @@
 :root {
+
+    --blotter: #27362f;
+    --blotter-deep: #1d2924;
+    --chalk: #e3e9e4;
+    --chalk-dim: #93a69b;
+    --paper: #ffffff;
+    --ink: #000000;
+    --unread: #a9a9a4;
+    --ribbon: #c4161c;
+    --revision: #fad4db;
+    --brass: #b48a3c;
+
+    --ui: "Instrument Sans", system-ui, sans-serif;
+    --script: "Courier prime", "Courier New", Courier, monospace;
+
     
 }
 
-*{ bos-sizing: border-box; margin: 0; padding: 0;}
+*{ box-sizing: border-box; margin: 0; padding: 0;}
 
 body{
     background: var(--blotter);
@@ -22,7 +37,7 @@ button { font: inherit; cursor: pointer;}
     justify-content: space-between;
     align-items: center;
     padding: 18px 40px;
-    norder-bottom: 1px solid var(--blotter-deep);
+    border-bottom: 1px solid var(--blotter-deep);
 
 }
 /* ------------------------ WORD MARK :3 ------------------------ */
@@ -117,4 +132,195 @@ button { font: inherit; cursor: pointer;}
     .hint { font-size: 0.9rem; color: var(--chalk-dim); line-height: 1.5;}
 
     /* ------------------------ Screen play page ------------------------ */
+    .page {
+        --size: 17px;
+        position: relative;
+        width: calc(var(--size) * 0.6 * 80);
+        min-height: calc(var(--size) * 0.6 * 80 * 11 / 8.5);
+        padding: 96px calc(var(--size) * 0.6 * 8) 96px calc(var(--size) * 0.6 * 12);
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--script);
+        font-size: var(--size);
+        line-height: 1.4;
+       box-shadow: 0 1px 0 #dcddcddc, 0 18px 40px rgba(10, 20, 15, 0.45);
+cursor: text;
+    }
+
+    .page:focus, .page:focus-visible { outline: none;}
+
+    .page:not(:focus) .text span.current { animation: none; box-shadow: inset 0 -3px 0 var(--unread);}
+
+
+    .holes {
+        position: absolute;
+        left: 28px;
+        top: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 120px 0;
+
+    }
+
+    .holes span {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--blotter);
+        box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.5);
+
+    }
+
+    .holes  .brad {
+        background: radial-gradient(circle at 35% 35%, #f1d58e, var(--brass) 55%, #7a5a1f);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+
+    }
+
+    .page-num {
+        position: absolute;
+        top: 48px;
+        right: calc(var(--size) * 0.6 * 8);
+    }
+
+
+
+    .line { min-height: 1.4em; max-width: 60ch;}
+    .line.scene { font-weight: 700;}
+    .line.character { padding-left: 22ch;}
+    .line.dialogue { padding-left: 10ch; max-width: 45ch;}
+    .line.paren { padding-left: 16ch; max-width: 41xh; }
+    .line.transition { text-align: right;}
+
+    .text span { color: var(--unread);}
+    .text span.correct { color: var(--ink);}
+    .text span.wrong { color: var(--ribbon); background: var(--revision)
+    }
+    .text span.current {
+        color: var(--ink);
+        box-shadow: inset 0 -3px 0 var(--ribbon);
+        animation: blink 1.1s steps(1) infinite;
+
+    }
+
+    .text span.enter { color: transparent; padding-left: 2px}
+    .text span.enter.current,
+    .text span.enter.wrong { color: var(--ribbon);}
+
+    @keyframes blink { 50% { box-shadow: none ;}}
+
+    .page.paused .text {filter: blur(6px);}
+
     
+
+
+
+    .title-page {
+        min-height: 700px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+
+    }
+
+    .tp-title {
+        text-transform: uppercase;
+        text-decoration: underline;
+        text-underline-offset:4px;
+        font-weight: 700;
+    }
+
+    .tp-by { margin-top: 2.8em;}
+    .tp-author { margin-top: 1.4em;}
+    .play-btn {
+        margin-top: 5em;
+        padding: 12px 40px;
+        font-family: var(--ui);
+        font-size: 1rem;
+
+    }
+
+    .tp-note { margin-top: 1.2m; font-family: var(--ui); font-size: 0.9rem; color: #777}
+    .page.on-title .text,
+    .page:not(.on-title) .title-page { display: none;}
+    .page.on-title { cursor:default;}
+
+
+    .sheet{
+        margin: auto;
+        border: none;
+        background: var(--paper);
+        color: var(--ink);
+        padding: 48px 56px;
+        width: min(620px, 92vw);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+
+    }
+
+    .sheet::backdrop{ background: rgba(20, 30, 25, 0.75);}
+    .sheet-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 32px;
+    }
+
+    .end-page { font-family: var(--script);}
+    .the-end {
+        text-align: center;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        font-size: 1.3rem;
+        margin-bottom: 36px;
+
+    }
+
+    .end-stats div {
+        display: grid;
+        grid-template-columns: 14ch 1fr;
+        padding: 4px 0;
+
+    }
+
+    .end-stats dt { color: #666;}
+    .end-page .sheet-actions { font-family: var(--ui);}
+
+    @media (mad-width: 1180px) {
+        .desk  { grid-template-columns: 1fr; justify-items: center; gap: 32px; }
+        .hud {
+            position: static;
+            width: 100%
+            
+            max-width 816px;
+
+            display: grid;
+
+            grid-template-columns: 1fr;
+
+            gap: 20px;
+
+        }
+        .stats { grid-template-columns: repeat(4, auto); justify-content: start; gap: 40px; }
+    }
+
+    @media (max-width: 860px) {
+        .page {--size: 13px; padding: 56px 24px 56px 56px; width: 100%; min-height:0;}
+        .holes { left: 16px;}
+        .stats { grid-template-columns: repeat(2, auto);}
+        .topbar { padding: 14px 20px;}
+        .desk { padding: 24px 12px 64px;}
+
+    }
+
+    @media ( prefers-reduced-motion: reduce) {
+        .text span.current { animation: none;}
+        .fill { transition: none;}
+
+    }
+
+    .text-btn:disabled { opacity: 0.4; cursor: default; text-decoration: none;}
+    .page :focus-visible, .sheet :focus-visible { outline-color: car(--ink);}
