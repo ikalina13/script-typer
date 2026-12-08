@@ -47,4 +47,31 @@ function cleanScript(raw) {
     .trim();
 }
 
+//--------------------------- splits into lines and tag each one -------------------
 
+const isUpper = (t) => /[A-Z]/.test(t) && t == t. toUpperCase();
+
+function splitLines(text) {
+  return raw.map((t, i) => {
+    const end = start + t.length + (i < raw.length - 1 ? 1 : 0); // +1 for the Enter
+    const line = { text: t, start, end, type: "action" };
+    start = end;
+    return line;
+  });
+}
+
+function tagLines(ls) {
+  let inDialogue = false;
+  ls.forEach((l, i) => {
+    const t = l.text, prev = ls[i - 1], next = ls[i + 1];
+    if (!t) { l.type = "blank"; inDialogue = false; }
+    else if (/^(INT|EXT|I\/E|INT\.\/EXT)[.\s/]/.test(t)) { l.type = "scene"; inDialogue = false; }
+    else if (isUpper(t) && /(TO:|FADE OUT[.:]?|FADE TO BLACK\.?|INTERCUT WITH:)$/.test(t)) { l.type = "transition"; inDialogue = false; }
+    else if (inDialogue) l.type = /^\(.*\)$/.test(t) ? "paren" : "dialogue";
+    else if (isUpper(t) && t.length <= 38 && (!prev || !prev.text) && next && next.text && !/:$/.test(t)) {
+      l.type = "character";
+      inDialogue = true;
+    }
+    else l.type = "action";
+  });
+}
