@@ -75,3 +75,33 @@ function tagLines(ls) {
     else l.type = "action";
   });
 }
+
+// ----------------------------- Groups Lines into pages -------------------
+
+const rowsOf = (l) => Math.max(1, Math.ceil(l.text.length / WIDTH[l.type]));
+
+function makePages(ls) {
+  const result = [];
+  const add = (a, b) => result.push({first: a, last: b, start: ls[a].start, end: ls[b].end});
+  let first = 0, rows = 0;
+  for (let i = 0; i < ls.length; i++) {
+    const r = rowsOf(ls[i]);
+    if (rows + r > ROWS_PER_PAGE && i > first) {
+      let cut = i;
+
+      // dont leave a character alone at the bottom of the paper
+      if (ls[cut - 1].type === "character" && cut - 1 > first) cut--;
+      //dont start a new paper with an empty line 
+      else if (ls[cut].type === "blank") cut++;
+      add(first, cut - 1);
+      first = cut;
+      rows = 0;
+      for (let j = cut; j < i; j++) rows += rowsOf(ls[j]);
+      if (cut > i) continue;
+
+    }
+    rows += r;
+  }
+  if (first < ls.length) add(first, ls.length - 1);
+  return result;
+}
