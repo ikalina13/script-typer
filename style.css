@@ -90,7 +90,7 @@ button { font: inherit; cursor: pointer;}
     /* ------------------------ Left side stats ------------------------ */
 
     .hud {
-        position: sicky;
+        position: sticky;
         top: 32px;
         align-self: start;
         display: flex;
@@ -143,7 +143,7 @@ button { font: inherit; cursor: pointer;}
         font-family: var(--script);
         font-size: var(--size);
         line-height: 1.4;
-       box-shadow: 0 1px 0 #dcddcddc, 0 18px 40px rgba(10, 20, 15, 0.45);
+       box-shadow: 0 1px 0 #dcdcdc, 0 18px 40px rgba(10, 20, 15, 0.45);
 cursor: text;
     }
 
@@ -191,7 +191,7 @@ cursor: text;
     .line.scene { font-weight: 700;}
     .line.character { padding-left: 22ch;}
     .line.dialogue { padding-left: 10ch; max-width: 45ch;}
-    .line.paren { padding-left: 16ch; max-width: 41xh; }
+    .line.paren { padding-left: 16ch; max-width: 41ch; }
     .line.transition { text-align: right;}
 
     .text span { color: var(--unread);}
@@ -244,7 +244,7 @@ cursor: text;
 
     }
 
-    .tp-note { margin-top: 1.2m; font-family: var(--ui); font-size: 0.9rem; color: #777}
+    .tp-note { margin-top: 1.2em; font-family: var(--ui); font-size: 0.9rem; color: #777}
     .page.on-title .text,
     .page:not(.on-title) .title-page { display: none;}
     .page.on-title { cursor:default;}
@@ -289,13 +289,12 @@ cursor: text;
     .end-stats dt { color: #666;}
     .end-page .sheet-actions { font-family: var(--ui);}
 
-    @media (mad-width: 1180px) {
+    @media (max-width: 1180px) {
         .desk  { grid-template-columns: 1fr; justify-items: center; gap: 32px; }
         .hud {
             position: static;
-            width: 100%
-            
-            max-width 816px;
+            width: 100%;
+            max-width: 816px;
 
             display: grid;
 
@@ -323,4 +322,4 @@ cursor: text;
     }
 
     .text-btn:disabled { opacity: 0.4; cursor: default; text-decoration: none;}
-    .page :focus-visible, .sheet :focus-visible { outline-color: car(--ink);}
+    .page :focus-visible, .sheet :focus-visible { outline-color: var(--ink);}

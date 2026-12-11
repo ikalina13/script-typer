@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Script Typer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ 
+
+<header class="topbar">
+    <p class ="wordmark">Script Typer</p>
+    <nav class="actions">
+                <button id="pauseBtn" class="text-btn">Pause</button>
+        <button id="restartBtn" class="text-btn">Restart</button>
+    </nav>
+    </header>
+
+    <main class="desk">
+
+   
+    <aside class="hud">
+      <h1 class="script-title" id="scriptTitle">Untitled</h1>
+
+      <dl class="stats">
+        <div><dt>Time</dt><dd id="time">0:00</dd></div>
+        <div><dt>Words per minute</dt><dd id="wpm">0</dd></div>
+        <div><dt>Accuracy</dt><dd id="accuracy">100%</dd></div>
+        <div class="mistakes"><dt>Mistakes</dt><dd id="mistakes">0</dd></div>
+      </dl>
+
+      <div class="progress">
+        <p id="pageLabel">Page 1 of 1</p>
+        <div class="track"><div class="fill" id="progressFill"></div></div>
+        <p class="muted" id="percentLabel">0% of the script</p>
+      </div>
+
+      <p class="hint" id="hint">Start typing. The timer starts on your first key.</p>
+    </aside>
+
+    
+    <section class="page" id="page" tabindex="0" aria-lael="Script page. Type the highlighted text BOSO!.">
+        <div class="holes" aria-hidden="true">
+
+        <span class="brad"></span><span></span><span class="brad"></span>
+        </div>
+        <span class="page-num" id="pageNum"></span>
+
+      
+        <div class="title-page" id="titlepage">
+            <p class="tp-title" id="tpTitle"></p> 
+            <p class="tp-by">Written by</p>
+            <button class="solid-btn play-btn" id="playBtn">Play</button>
+             <p class="tp-note" id="tpNote">The timer starts on your first key.</p>
+      </div>
+
+      <div class="text" id="text"></div>
+      </section>
+
+      </main>
+
+
+      <dialog id="endDialog" class="sheet end-page">
+
+      <p class="the-end">THE END</p>
+      <dl class="end-stats">
+
+      </div><dt></dt><dd id="rTitle"></dd></div>
+      <div><dt>Pages</dt><dd id="rPages"></dd></div>
+      <div><dt>Time</dt><dd id="rTime"></dd></div>
+      <div><dt>Speed</dt><dd id="rWpm"></dd></div>
+        <div><dt>Accuracy</dt><dd id="rAcc"></dd></div>
+        <div><dt>Mistakes</dt><dd id="rMistakes"></dd></div>
+
+    </dl>
+    <div class="sheet-actions">
+<button id="againBtn" class="solid-btn" autofocus>Type it again</button>
+
+</div>
+</dialog>
+
+<script src="script-text.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

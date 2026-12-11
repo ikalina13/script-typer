@@ -1,28 +1,23 @@
 <!DOCTYPE html>
-<html lang ="en">
-    <head>
-        <meta charset="UTF-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>Script Typer</title>
-          <link rel="preconnect" href="https://fonts.googleapis.com">
-link rel ="preconnect" href="https://fonts.gstatic.com" <crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;400,0,700;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    </crossorigin><head>
-        <body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Script Typer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-        </body>
-    </head>
-</crossorigin>
-    </head>
-</html>
+ 
 
 <header class="topbar">
     <p class ="wordmark">Script Typer</p>
     <nav class="actions">
-        <button id="pauseBtn" class="text-button">Pause</button>
-    </button>
-    <button id="restartBtn" class="text-button">Restart</button>
+                <button id="pauseBtn" class="text-btn">Pause</button>
+        <button id="restartBtn" class="text-btn">Restart</button>
     </nav>
     </header>
 
@@ -49,7 +44,7 @@ link rel ="preconnect" href="https://fonts.gstatic.com" <crossorigin>
     </aside>
 
     
-    <section class="page" id="page" tabindex="0" aria-lael="Script page. Type the highlighted text BOSO!.">
+    <section class="page" id="page" tabindex="0" aria-label="Script page. Type the highlighted text BOSO!.">
         <div class="holes" aria-hidden="true">
 
         <span class="brad"></span><span></span><span class="brad"></span>
@@ -57,9 +52,10 @@ link rel ="preconnect" href="https://fonts.gstatic.com" <crossorigin>
         <span class="page-num" id="pageNum"></span>
 
       
-        <div class="title-page" id="titlepage">
+        <div class="title-page" id="titlePage">
             <p class="tp-title" id="tpTitle"></p> 
             <p class="tp-by">Written by</p>
+            <p class="tp-author" id="tpAuthor"></p>
             <button class="solid-btn play-btn" id="playBtn">Play</button>
              <p class="tp-note" id="tpNote">The timer starts on your first key.</p>
       </div>
@@ -75,7 +71,7 @@ link rel ="preconnect" href="https://fonts.gstatic.com" <crossorigin>
       <p class="the-end">THE END</p>
       <dl class="end-stats">
 
-      </div><dt></dt><dd id="rTitle"></dd></div>
+      <div><dt>Script</dt><dd id="rTitle"></dd></div>
       <div><dt>Pages</dt><dd id="rPages"></dd></div>
       <div><dt>Time</dt><dd id="rTime"></dd></div>
       <div><dt>Speed</dt><dd id="rWpm"></dd></div>
